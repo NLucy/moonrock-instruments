@@ -1,0 +1,17 @@
+[project]
+name = "moonrock-instruments"
+version = "0.1.0"
+description = "Minimal company site for MoonRock Instruments."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+moonrock-site = "moonrock_instruments.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+package = true
