@@ -48,6 +48,40 @@
       }
     </style>
     <script defer>
+      (() => {
+        const sequence = ["missions", "missions", "mark"];
+        const timeout = 5000;
+        let progress = 0;
+        let deadline = 0;
+
+        document.addEventListener("click", (event) => {
+          const target = event.target instanceof Element
+            ? event.target.closest("[data-maven-step]")
+            : null;
+          const step = target?.dataset.mavenStep;
+          const now = Date.now();
+
+          if (now > deadline) {
+            progress = 0;
+          }
+
+          if (step !== sequence[progress]) {
+            progress = step === sequence[0] ? 1 : 0;
+            deadline = progress ? now + timeout : 0;
+            return;
+          }
+
+          progress += 1;
+          deadline = now + timeout;
+
+          if (progress === sequence.length) {
+            event.preventDefault();
+            progress = 0;
+            window.location.assign("https://maven.moonrockinstruments.com");
+          }
+        });
+      })();
+
       document.addEventListener("click", (event) => {
         document.querySelectorAll("details[data-close-outside]").forEach((details) => {
           if (!details.contains(event.target)) {
@@ -68,7 +102,11 @@
   <body class="font-sans text-ink antialiased">
     <main class="mx-auto flex min-h-screen w-full max-w-5xl flex-col px-6 py-8 sm:px-10">
       <header class="flex items-center justify-between border-b border-line/70 pb-5 text-sm text-muted">
-        <a class="flex items-center gap-2 text-base font-medium text-ink sm:text-lg" href="/">
+        <a
+          class="flex items-center gap-2 text-base font-medium text-ink sm:text-lg"
+          href="/"
+          data-maven-step="mark"
+        >
           <img
             class="h-7 w-7 object-contain sm:h-8 sm:w-8"
             src="./assets/moonrock-emblem.png"
@@ -79,7 +117,11 @@
         </a>
         <div class="flex items-center">
           <details class="group relative" data-close-outside>
-            <summary class="cursor-pointer list-none transition hover:text-ink" aria-label="Open missions menu">
+            <summary
+              class="cursor-pointer list-none transition hover:text-ink"
+              aria-label="Open missions menu"
+              data-maven-step="missions"
+            >
               Missions
             </summary>
             <div class="absolute right-0 z-10 mt-4 w-[min(20rem,calc(100vw-3rem))] border border-line/80 bg-paper/95 p-5 text-left shadow-sm backdrop-blur">
