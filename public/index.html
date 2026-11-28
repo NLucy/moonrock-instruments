@@ -77,7 +77,11 @@
           if (progress === sequence.length) {
             event.preventDefault();
             progress = 0;
-            window.location.assign("https://maven.moonrockinstruments.com");
+            window.open(
+              "https://maven.moonrockinstruments.com",
+              "_blank",
+              "noopener,noreferrer",
+            );
           }
         });
       })();
